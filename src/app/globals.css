@@ -18,8 +18,8 @@
   --vermilion-deep: #c2461f;
   --marigold: #f4b942;
   --marigold-soft: #fbe3b0;
-  --teal: #176b63;
-  --teal-soft: #d6ebe6;
+  --green: #1f7a4d;
+  --green-soft: #d7ecdd;
   --terracotta: #f6dcc6;
 
   /* Type */
@@ -513,19 +513,19 @@ p {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--teal);
+  background: var(--green);
   animation: pulse 2.2s ease-out infinite;
 }
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(23, 107, 99, 0.45);
+    box-shadow: 0 0 0 0 rgba(31, 122, 77, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(23, 107, 99, 0);
+    box-shadow: 0 0 0 10px rgba(31, 122, 77, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(23, 107, 99, 0);
+    box-shadow: 0 0 0 0 rgba(31, 122, 77, 0);
   }
 }
 
@@ -893,9 +893,32 @@ p {
   }
 }
 
-/* ── Work ─────────────────────────────────────────────────────────────── */
+/* ── Interests ───────────────────────────────────────────────────────── */
 
-.work-grid {
+.interests {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.interests ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.interests .tag {
+  font-size: 0.82rem;
+  padding: 0.42rem 0.85rem;
+  background: var(--paper);
+}
+
+/* ── Focus areas ──────────────────────────────────────────────────────── */
+
+.focus-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.4rem;
@@ -903,13 +926,13 @@ p {
 }
 
 @media (max-width: 1000px) {
-  .work-grid {
+  .focus-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 680px) {
-  .work-grid {
+  .focus-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -943,17 +966,15 @@ p {
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.card-tile .num {
-  font-family: var(--font-display);
-  font-size: clamp(4rem, 7vw, 5.6rem);
-  font-weight: 700;
-  line-height: 1;
-  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+.card-tile .tile-icon {
+  width: clamp(64px, 9vw, 84px);
+  height: clamp(64px, 9vw, 84px);
   transition: transform 0.6s var(--ease-out);
+  filter: drop-shadow(0 6px 10px rgba(60, 30, 10, 0.18));
 }
 
-.card:hover .num {
-  transform: rotate(-7deg) scale(1.1);
+.card:hover .tile-icon {
+  transform: translateY(-4px) scale(1.08) rotate(-4deg);
 }
 
 .card-tile .dot-grid {
@@ -969,7 +990,7 @@ p {
   background: linear-gradient(135deg, #fde4d6 0%, #f6b79f 100%);
 }
 
-.hue-vermilion .num {
+.hue-vermilion .tile-icon {
   color: var(--vermilion);
 }
 
@@ -977,16 +998,16 @@ p {
   background: linear-gradient(135deg, #fdf1d2 0%, #f7d27e 100%);
 }
 
-.hue-marigold .num {
+.hue-marigold .tile-icon {
   color: #a8650a;
 }
 
-.hue-teal {
-  background: linear-gradient(135deg, #d9efe9 0%, #9fd0c5 100%);
+.hue-green {
+  background: linear-gradient(135deg, #d9efe2 0%, #9fd6b4 100%);
 }
 
-.hue-teal .num {
-  color: var(--teal);
+.hue-green .tile-icon {
+  color: var(--green);
 }
 
 .card-body {
@@ -1043,36 +1064,15 @@ p {
   border: 1px solid var(--line);
 }
 
-.card-links {
-  display: flex;
-  gap: 1.1rem;
-  margin-top: auto;
-  padding-top: 0.9rem;
-}
+/* ── Beliefs ──────────────────────────────────────────────────────────── */
 
-.card-links a {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--vermilion);
-  text-decoration: none;
-  display: inline-flex;
-  gap: 0.35rem;
-  align-items: center;
-}
-
-.card-links a:hover {
-  text-decoration: underline;
-}
-
-/* ── Principles ───────────────────────────────────────────────────────── */
-
-.principles {
+.beliefs {
   background: var(--cream-deep);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
-.pr-grid {
+.belief-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.4rem;
@@ -1080,12 +1080,12 @@ p {
 }
 
 @media (max-width: 800px) {
-  .pr-grid {
+  .belief-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.pr {
+.belief {
   padding: 2rem;
   border-radius: var(--radius-lg);
   background: var(--paper);
@@ -1095,11 +1095,11 @@ p {
   transition: transform 0.4s var(--ease-out);
 }
 
-.pr:hover {
+.belief:hover {
   transform: translateY(-4px);
 }
 
-.pr-num {
+.belief-num {
   display: block;
   font-family: var(--font-display);
   font-size: 3.6rem;
@@ -1110,31 +1110,31 @@ p {
   font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
 }
 
-.pr h3 {
+.belief h3 {
   font-size: 1.6rem;
   margin-bottom: 0.6rem;
   letter-spacing: -0.015em;
   font-variation-settings: "opsz" 72, "SOFT" 50;
 }
 
-.pr p {
+.belief p {
   margin: 0;
   color: var(--ink-soft);
   line-height: 1.65;
   font-size: 1rem;
 }
 
-.pr.is-accent {
+.belief.is-accent {
   background: var(--vermilion);
   color: #fff4ea;
   border-color: var(--vermilion-deep);
 }
 
-.pr.is-accent .pr-num {
+.belief.is-accent .belief-num {
   color: var(--marigold);
 }
 
-.pr.is-accent p {
+.belief.is-accent p {
   color: rgba(255, 244, 234, 0.86);
 }
 
@@ -1299,7 +1299,7 @@ p {
 }
 
 .copy-btn.is-copied {
-  background: var(--teal);
+  background: var(--green);
 }
 
 .copy-btn svg {

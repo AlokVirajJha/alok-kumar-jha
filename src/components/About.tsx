@@ -18,6 +18,17 @@ export default function About() {
                 <p key={i}>{p}</p>
               ))}
             </div>
+
+            <div className="interests">
+              <span className="label">Interests</span>
+              <ul>
+                {about.interests.map((item) => (
+                  <li className="tag" key={item}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
 
           <Reveal delay={140}>

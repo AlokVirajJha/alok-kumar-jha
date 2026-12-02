@@ -62,7 +62,7 @@ export default function Nav() {
           </nav>
 
           <a href="#contact" className="btn btn-primary btn-sm">
-            Say hello <span className="arrow" aria-hidden="true">→</span>
+            Get in touch <span className="arrow" aria-hidden="true">→</span>
           </a>
 
           <button

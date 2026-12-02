@@ -1,6 +1,6 @@
 # alok-viraj-jha — personal site
 
-A bold, warm single-page personal site for **Alok Viraj Jha**, built with **Next.js 16 (App Router) + TypeScript**, hand-written CSS (no Tailwind), and self-hosted fonts (Fraunces + DM Sans via Fontsource — no runtime Google Fonts dependency).
+A bold, warm single-page personal site for **Alok Viraj Jha** — political & social activist from Jamshedpur, Jharkhand — built with **Next.js 16 (App Router) + TypeScript**, hand-written CSS (no Tailwind), and self-hosted fonts (Fraunces + DM Sans via Fontsource — no runtime Google Fonts dependency).
 
 Fully static (prerendered), responsive, accessible, and deployable to Vercel with zero configuration.
 
@@ -17,13 +17,13 @@ npm start        # serve the production build
 
 **Everything on the site lives in one file: [`src/content.ts`](src/content.ts).**
 
-- Identity: name, initials, role, email, portrait, social links
+- Identity: name, initials, role, location, email, portrait, social links
 - Hero copy, marquee ticker items
-- About paragraphs + "Quick facts"
-- Projects (add/remove entries — the grid adapts)
-- Principles, Journey milestones, Contact copy
+- About paragraphs, interests and "Quick facts"
+- Focus areas (add/remove entries — the grid adapts)
+- Beliefs, Journey milestones, Contact copy
 
-Anything in `[square brackets]` is a placeholder that needs a real value.
+The only remaining placeholders are the **e-mail address** and the **LinkedIn / X links** (`href: "#"`).
 
 ### Portrait
 
@@ -69,7 +69,7 @@ src/
     Nav.tsx             ← sticky nav + mobile menu (client)
     Hero.tsx            ← headline, CTA, sticker stack, rotating badge
     Ticker.tsx          ← tilted marquee band
-    About.tsx  Work.tsx  Principles.tsx  Journey.tsx  Contact.tsx  Footer.tsx
+    About.tsx  Focus.tsx  Beliefs.tsx  Journey.tsx  Contact.tsx  Footer.tsx
     CopyButton.tsx      ← copy-email (client)
     Reveal.tsx          ← scroll-reveal wrapper (progressive enhancement)
     SectionHead.tsx

@@ -2,27 +2,26 @@
  * ─────────────────────────────────────────────────────────────────────────
  *  SITE CONTENT — edit this one file to update the whole site.
  *
- *  ⚠️  Everything below is PLACEHOLDER copy, written before the text of the
- *      Reddit "About me" post was available. Replace it with the real thing.
- *      Anything in [square brackets] marks a spot that needs a specific fact
- *      (name, city, link…). Delete a project / milestone / social by removing
- *      its entry from the array — the layout adapts automatically.
+ *  Copy is based on Alok's "About me" post (r/founder). The only remaining
+ *  placeholders are the e-mail address and the LinkedIn / X links (marked
+ *  with "#") — fill those in below. Delete an entry from any array to remove
+ *  it from the page; the layout adapts automatically.
  * ─────────────────────────────────────────────────────────────────────────
  */
 
 export type Link = { label: string; href: string };
 export type Fact = { label: string; value: string };
-export type Principle = { title: string; body: string };
+export type Belief = { title: string; body: string };
 export type Milestone = { period: string; title: string; org: string; body: string };
-export type Hue = "vermilion" | "marigold" | "teal";
-export type Project = {
-  name: string;
-  tagline: string;
+export type Hue = "vermilion" | "marigold" | "green";
+export type IconName = "people" | "helmet" | "factory";
+export type FocusArea = {
+  title: string;
+  summary: string;
   description: string;
   tags: string[];
-  year: string;
   hue: Hue;
-  links: Link[];
+  icon: IconName;
 };
 export type Social = Link & { handle?: string };
 
@@ -31,15 +30,17 @@ export const site = {
   name: "Alok Viraj Jha",
   firstName: "Alok",
   initials: "AVJ",
-  role: "Founder",
-  /** Copyright year shown in the footer (a constant — the page is fully static/prerendered). */
-  year: 2026,
+  role: "Political & social activist",
+  location: "Jamshedpur, Jharkhand, India",
   /** Used in <title>, Open Graph, etc. */
   description:
-    "Alok Viraj Jha — founder. Turning messy, real-world problems into simple, useful products.",
+    "Alok Viraj Jha — BJP activist and political leader from Jamshedpur, Jharkhand. Public service, workers' welfare and community development, with an engineer's grounding in industry.",
+  /** TODO: real e-mail address. */
   email: "hello@example.com",
   /** Optional portrait. Drop a file in /public (e.g. /portrait.jpg) and set it here. Leave empty to show the monogram tile. */
   portrait: "",
+  /** Copyright year shown in the footer (a constant — the page is fully static/prerendered). */
+  year: 2026,
 
   /** Links ────────────────────────────────────────────────────────────── */
   reddit: {
@@ -47,163 +48,166 @@ export const site = {
     href: "https://www.reddit.com/r/founder/comments/1y5tejp/about_me_alok_viraj_jha/",
   },
   socials: [
-    { label: "LinkedIn", href: "#", handle: "[your-handle]" },
-    { label: "X / Twitter", href: "#", handle: "[@handle]" },
-    { label: "GitHub", href: "#", handle: "[@handle]" },
+    { label: "LinkedIn", href: "#", handle: "" },
+    { label: "X / Twitter", href: "#", handle: "" },
   ] as Social[],
 
   nav: [
     { label: "About", href: "#about" },
-    { label: "Work", href: "#work" },
-    { label: "How I work", href: "#principles" },
+    { label: "Focus areas", href: "#focus" },
+    { label: "Beliefs", href: "#beliefs" },
     { label: "Journey", href: "#journey" },
   ] as Link[],
 
   /** Hero ─────────────────────────────────────────────────────────────── */
   hero: {
-    eyebrow: "Founder · Builder · [City, Country]",
+    eyebrow: "BJP activist · Political leader · Jamshedpur",
     headline: {
-      before: "Hi, I’m Alok. I turn ",
-      highlight: "messy problems",
-      after: " into products people love.",
+      before: "Public service, ",
+      highlight: "workers’ welfare",
+      after: " and a stronger Jamshedpur.",
     },
-    sub: "Founder at [Company], where we’re building [what you’re building] for [who it’s for]. This is the short version of me — the longer story is in my Reddit intro.",
-    primaryCta: { label: "Say hello", href: "#contact" },
-    secondaryCta: { label: "See my work", href: "#work" },
-    /** Rotating sticker text (upper-case, short). */
-    badge: "OPEN TO NEW THINGS • LET’S TALK • ",
-    /** Small floating note on the portrait tile. */
-    sticker: { label: "Currently", value: "Building [Company]" },
+    sub: "I’m Alok Viraj Jha — a political and social activist from Jamshedpur, Jharkhand, associated with the Tata Power Workers’ Union, with a Mechatronics diploma from NTTF and shop-floor experience at Tata Motors.",
+    primaryCta: { label: "Get in touch", href: "#contact" },
+    secondaryCta: { label: "What I work on", href: "#focus" },
+    /** Rotating sticker text (upper-case, ~33 characters to fill the ring). */
+    badge: "JAMSHEDPUR • JHARKHAND • INDIA • ",
+    /** Small sticky note on the portrait tile. */
+    sticker: { label: "Based in", value: "Jamshedpur, Jharkhand" },
   },
 
   /** Marquee band under the hero ──────────────────────────────────────── */
   ticker: [
-    "Currently building [Company]",
-    "Looking for [co-founders · early users · feedback]",
-    "Based in [City, Country]",
-    "Previously [role] at [Company]",
-    "Ask me about [your domain]",
+    "Jamshedpur, Jharkhand",
+    "BJP activist & political leader",
+    "Tata Power Workers’ Union",
+    "Diploma in Mechatronics · NTTF",
+    "Public service · Workers’ welfare · Community development",
+    "Kaizen & manufacturing at Tata Motors",
   ],
 
   /** About ────────────────────────────────────────────────────────────── */
   about: {
     title: "A short version of a long story.",
-    lede: "I’m Alok Viraj Jha — a founder who likes turning messy, real-world problems into simple, useful products.",
+    lede: "I’m Alok Viraj Jha — a political and social activist from Jamshedpur, working on public service, grassroots engagement and workers’ welfare.",
     paragraphs: [
-      "[Replace with the opening of your Reddit post: who you are, where you’re from, and what you care about.]",
-      "[Add your background here — what you’ve worked on, what you’ve built, and the lessons that stuck with you.]",
-      "[Close with what you’re focused on right now and the kind of people you’d like to meet.]",
+      "I am from Jamshedpur, Jharkhand, and a BJP activist and political leader, actively involved in political, social and community-related activities. My interests lie in public service, grassroots-level engagement, workers’ welfare and the issues concerning the development of my community.",
+      "I am also associated with the Tata Power Workers’ Union — a connection that holds particular significance for my family. I am the son of Late Raja Ram Jha (S. N. Jha), one of the founding members of the Tata Power Union. Growing up with this legacy has given me an appreciation for workers’ representation, collective welfare and the importance of trade unions in protecting employees’ interests.",
+      "On the professional and technical front, I have pursued a Diploma in Mechatronics from the Nettur Technical Training Foundation (NTTF), with a specialisation covering Electrical and Electronics Engineering. My industrial exposure includes experience at Tata Motors, Jamshedpur, where I gained practical familiarity with technical production, manufacturing processes, machine operations and Kaizen practices.",
+    ],
+    interests: [
+      "Politics and grassroots political engagement",
+      "Workers’ rights and trade union activities",
+      "Industrial development and labour welfare",
+      "Public service and community development",
+      "Engineering, manufacturing and technology",
+      "The social and industrial development of Jamshedpur and Jharkhand",
     ],
     facts: [
-      { label: "Based in", value: "[City, Country]" },
-      { label: "Currently", value: "Founder at [Company]" },
-      { label: "Previously", value: "[Role] at [Company]" },
-      { label: "Ask me about", value: "[Your domain]" },
-      { label: "Looking for", value: "[Co-founders · users · feedback]" },
+      { label: "Based in", value: "Jamshedpur, Jharkhand, India" },
+      { label: "Role", value: "BJP activist & political leader" },
+      { label: "Associated with", value: "Tata Power Workers’ Union" },
+      { label: "Education", value: "Diploma in Mechatronics, NTTF" },
+      { label: "Industry", value: "Tata Motors, Jamshedpur" },
+      { label: "Family", value: "Son of Late Raja Ram Jha (S. N. Jha), founding member, Tata Power Union" },
     ] as Fact[],
   },
 
-  /** Work ─────────────────────────────────────────────────────────────── */
-  work: {
-    title: "Things I’ve built.",
-    lede: "A few projects I’m proud of. Each one taught me something the last one didn’t.",
-    projects: [
+  /** Focus areas ──────────────────────────────────────────────────────── */
+  focus: {
+    title: "What I work on.",
+    lede: "Three areas where I spend my time and energy — in politics, in the union, and in industry.",
+    areas: [
       {
-        name: "Project One",
-        tagline: "A one-line summary of what it is.",
-        description:
-          "Replace with two or three sentences: what it does, who it’s for, your role, and the result you’re proudest of.",
-        tags: ["Role", "Stack", "Outcome"],
-        year: "2025",
+        icon: "people",
         hue: "vermilion",
-        links: [
-          { label: "Visit site", href: "#" },
-          { label: "Case study", href: "#" },
-        ],
+        title: "Politics & grassroots engagement",
+        summary: "BJP activist and political leader.",
+        description:
+          "Actively involved in political, social and community-related activities — public service, grassroots-level engagement and the issues concerning the development of my community.",
+        tags: ["Public service", "Community", "Leadership"],
       },
       {
-        name: "Project Two",
-        tagline: "A one-line summary of what it is.",
-        description:
-          "Replace with two or three sentences: what it does, who it’s for, your role, and the result you’re proudest of.",
-        tags: ["Role", "Stack", "Outcome"],
-        year: "2024",
+        icon: "helmet",
         hue: "marigold",
-        links: [{ label: "Visit site", href: "#" }],
+        title: "Workers’ welfare & trade unions",
+        summary: "Associated with the Tata Power Workers’ Union.",
+        description:
+          "Carrying forward my father’s legacy — Late Raja Ram Jha (S. N. Jha) was a founding member of the Tata Power Union — with a focus on workers’ representation, collective welfare and labour welfare.",
+        tags: ["Tata Power Union", "Collective welfare", "Representation"],
       },
       {
-        name: "Project Three",
-        tagline: "A one-line summary of what it is.",
+        icon: "factory",
+        hue: "green",
+        title: "Engineering, manufacturing & industry",
+        summary: "Diploma in Mechatronics · NTTF.",
         description:
-          "Replace with two or three sentences: what it does, who it’s for, your role, and the result you’re proudest of.",
-        tags: ["Role", "Stack", "Outcome"],
-        year: "2023",
-        hue: "teal",
-        links: [{ label: "Case study", href: "#" }],
+          "Specialised in Electrical and Electronics Engineering, with shop-floor experience at Tata Motors, Jamshedpur — technical production, manufacturing processes, machine operations and Kaizen.",
+        tags: ["Mechatronics", "Manufacturing", "Kaizen"],
       },
-    ] as Project[],
+    ] as FocusArea[],
   },
 
-  /** Principles ───────────────────────────────────────────────────────── */
-  principles: {
-    title: "How I work.",
-    lede: "A handful of beliefs I keep coming back to. They shape what I build and how I build it.",
+  /** Beliefs ──────────────────────────────────────────────────────────── */
+  beliefs: {
+    title: "What guides me.",
+    lede: "The convictions behind the work — shaped by family, by the factory floor, and by the city I call home.",
     items: [
       {
-        title: "Start with the problem, not the idea.",
-        body: "Ideas are cheap and abundant. I spend most of my energy making sure the problem is real, painful, and worth solving before writing a line of code.",
+        title: "Public service starts at the grassroots.",
+        body: "Real change begins at the ground level — listening to people, understanding the issues that concern them, and working on the development of the community.",
       },
       {
-        title: "Ship small, learn fast.",
-        body: "A rough thing in real hands beats a polished thing in a deck. I’d rather launch at 70% and iterate with actual users than wait for perfect.",
+        title: "Workers deserve strong representation.",
+        body: "Growing up in a union household taught me the value of collective welfare, and of trade unions in protecting employees’ interests.",
       },
       {
-        title: "Talk to people.",
-        body: "Every week I try to have real conversations with the people I’m building for. It’s the cheapest research there is — and the most honest.",
+        title: "Industry and welfare go hand in hand.",
+        body: "Industrial development and labour welfare are two sides of the same coin for a city like Jamshedpur.",
       },
       {
-        title: "Play the long game.",
-        body: "Trust compounds. I’d rather build slowly with people I respect than quickly with people I don’t.",
+        title: "Keep learning from people.",
+        body: "Every conversation — on the ground, on the shop floor, or online — is a chance to exchange perspectives, learn from others and take part in meaningful discussion.",
       },
-    ] as Principle[],
+    ] as Belief[],
   },
 
   /** Journey ──────────────────────────────────────────────────────────── */
   journey: {
     title: "The road so far.",
-    lede: "Where I’ve been, in rough order. Add or remove milestones as you like.",
+    lede: "From a union household in Jamshedpur, to the shop floor, and into public life.",
     milestones: [
       {
-        period: "2025 — Now",
-        title: "Founder",
-        org: "[Company]",
-        body: "What you’re building, who it’s for, and what you’ve learned so far.",
+        period: "Roots",
+        title: "Growing up in Jamshedpur",
+        org: "A union legacy",
+        body: "Son of Late Raja Ram Jha (S. N. Jha), one of the founding members of the Tata Power Union — a legacy of workers’ representation and collective welfare.",
       },
       {
-        period: "20XX — 20XX",
-        title: "[Previous role]",
-        org: "[Company]",
-        body: "What you did and the one result that mattered most.",
+        period: "Education",
+        title: "Diploma in Mechatronics",
+        org: "Nettur Technical Training Foundation (NTTF)",
+        body: "Specialisation covering Electrical and Electronics Engineering.",
       },
       {
-        period: "20XX — 20XX",
-        title: "[Earlier role or education]",
-        org: "[School or company]",
-        body: "Where the foundations were laid.",
+        period: "Industry",
+        title: "Industrial experience",
+        org: "Tata Motors, Jamshedpur",
+        body: "Practical familiarity with technical production, manufacturing processes, machine operations and Kaizen practices.",
       },
       {
-        period: "Earlier",
-        title: "Where it started",
-        org: "[Hometown / first spark]",
-        body: "The part of the story that explains why you do what you do.",
+        period: "Present",
+        title: "Political & social activist",
+        org: "BJP · Tata Power Workers’ Union",
+        body: "Actively involved in political, social and community-related activities — public service, workers’ welfare and community development.",
       },
     ] as Milestone[],
   },
 
   /** Contact ──────────────────────────────────────────────────────────── */
   contact: {
-    title: { before: "Let’s build something ", highlight: "worth building." },
-    body: "I’m always happy to meet people working on interesting problems — whether you want to collaborate, give feedback, or just say hi. Email is the fastest way to reach me.",
+    title: { before: "Let’s work together ", highlight: "for Jamshedpur." },
+    body: "I’m always open to connecting with people who care about politics, industry, employment, technology and current affairs — or who want to work on the development of our community. Email is the fastest way to reach me.",
   },
 };
 
